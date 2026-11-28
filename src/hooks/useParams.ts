@@ -27,10 +27,15 @@ export function useParams() {
     });
   };
 
-  const setSort = (newSort: string, newOrder: string) => {
+  const setSort = (newSort?: string, newOrder?: string) => {
     setSearchParams((prev) => {
-      prev.set("sortBy", newSort);
-      prev.set("order", newOrder);
+      if (newSort && newOrder) {
+        prev.set("sortBy", newSort);
+        prev.set("order", newOrder);
+      } else {
+        prev.delete("sortBy");
+        prev.delete("order");
+      }
       prev.set("page", "1");
       return prev;
     });
