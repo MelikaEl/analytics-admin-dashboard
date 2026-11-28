@@ -33,12 +33,7 @@ export const userTableColumns: ColumnDef<User>[] = [
     header: ({ column }) => {
       const sorted = column.getIsSorted();
       return (
-        <Button
-          variant="secondary"
-          onClick={() => {
-            return column.toggleSorting(sorted === "asc");
-          }}
-        >
+        <Button variant="secondary" onClick={() => column.toggleSorting()}>
           Joined At
           {sorted === "asc" && <ArrowUp className="ml-2 h-4 w-4" />}
           {sorted === "desc" && <ArrowDown className="ml-2 h-4 w-4" />}
