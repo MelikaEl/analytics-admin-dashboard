@@ -24,7 +24,7 @@ interface DataTableProps<TData, TValue> {
   isLoading: boolean;
   order?: string;
   sortBy?: string;
-  setSort?: (newSort: string, newOrder: string) => void;
+  setSort?: (newSort?: string, newOrder?: string) => void;
 }
 
 export function DataTable<TData, TValue>({
@@ -41,6 +41,8 @@ export function DataTable<TData, TValue>({
     const next = typeof updater === "function" ? updater(sorting) : updater;
     if (next.length > 0) {
       setSort?.(next[0].id, next[0].desc ? "desc" : "asc");
+    } else {
+      setSort?.();
     }
   };
 
