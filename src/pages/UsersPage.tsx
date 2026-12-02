@@ -1,6 +1,7 @@
 // ui
 import { DataTable } from "@/components/ui/data-table";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 // users
 import { FilterDropdown, userTableColumns, useUsers } from "@/features/users";
@@ -23,14 +24,25 @@ function UsersPage() {
 
   return (
     <>
-      <div className="pb-4 flex justify-end gap-1">
-        <FilterDropdown {...{ role, setRole }} />
-        {role && (
-          <Button onClick={() => setRole(undefined)} variant="destructive">
-            <X />
-          </Button>
-        )}
+      <div className="pb-4 flex justify-between">
+        <Input
+          placeholder="Search..."
+          // value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
+          // onChange={(event) =>
+          //   table.getColumn("email")?.setFilterValue(event.target.value)
+          // }
+          className="max-w-lg"
+        />
+        <div className="flex justify-end gap-1">
+          <FilterDropdown {...{ role, setRole }} />
+          {role && (
+            <Button onClick={() => setRole(undefined)} variant="destructive">
+              <X />
+            </Button>
+          )}
+        </div>
       </div>
+
       <DataTable
         columns={userTableColumns}
         data={users || []}
