@@ -8,4 +8,5 @@ export interface UsersParams {
   sortBy?: string;
   order?: "asc" | "desc";
   role?: UserRole;
+  search?: string | number;
 }
