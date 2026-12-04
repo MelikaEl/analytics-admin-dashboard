@@ -16,9 +16,21 @@ import { useParams } from "@/hooks";
 import { X } from "lucide-react";
 
 function UsersPage() {
-  const { page, limit, order, sortBy, role, setPage, setLimit, setSort, setRole } = useParams();
+  const {
+    page,
+    limit,
+    order,
+    sortBy,
+    role,
+    search,
+    setPage,
+    setLimit,
+    setSort,
+    setRole,
+    setSearch,
+  } = useParams();
 
-  const { data: users, isLoading } = useUsers({ page, limit, order, sortBy, role });
+  const { data: users, isLoading } = useUsers({ page, limit, order, sortBy, role, search });
 
   const isLastPage = (users?.length ?? 0) < limit;
 
@@ -27,10 +39,8 @@ function UsersPage() {
       <div className="pb-4 flex justify-between">
         <Input
           placeholder="Search..."
-          // value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
-          // onChange={(event) =>
-          //   table.getColumn("email")?.setFilterValue(event.target.value)
-          // }
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
           className="max-w-lg"
         />
         <div className="flex justify-end gap-1">
