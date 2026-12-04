@@ -12,6 +12,8 @@ export function useParams() {
 
   const role = (searchParams.get("role") as UserRole) || undefined;
 
+  const search = searchParams.get("search") || undefined;
+
   const setPage = (newPage: number) => {
     setSearchParams((prev) => {
       prev.set("page", String(newPage));
@@ -53,5 +55,29 @@ export function useParams() {
     });
   };
 
-  return { page, limit, sortBy, order, role, setPage, setLimit, setSort, setRole };
+  const setSearch = (newSearch?: string) => {
+    setSearchParams((prev) => {
+      if (newSearch) {
+        prev.set("search", newSearch);
+      } else {
+        prev.delete("search");
+      }
+      prev.set("page", "1");
+      return prev;
+    });
+  };
+
+  return {
+    page,
+    limit,
+    sortBy,
+    order,
+    role,
+    search,
+    setPage,
+    setLimit,
+    setSort,
+    setRole,
+    setSearch,
+  };
 }
