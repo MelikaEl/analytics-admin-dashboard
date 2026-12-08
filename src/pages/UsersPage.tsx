@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 // ui
 import { DataTable } from "@/components/ui/data-table";
 import { Button } from "@/components/ui/button";
@@ -30,6 +32,22 @@ function UsersPage() {
     setSearch,
   } = useParams();
 
+  const [searchText, setSearchText] = useState(search ?? "");
+
+  useEffect(() => {
+    setSearchText(search ?? "");
+  }, [search]);
+
+  useEffect(() => {
+    if (searchText === (search ?? "")) return;
+
+    const timeoutId = window.setTimeout(() => {
+      setSearch(searchText || undefined);
+    }, 500);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [search, searchText, setSearch]);
+
   const { data: users, isLoading } = useUsers({ page, limit, order, sortBy, role, search });
 
   const isLastPage = (users?.length ?? 0) < limit;
@@ -39,8 +57,8 @@ function UsersPage() {
       <div className="pb-4 flex justify-between">
         <Input
           placeholder="Search..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
           className="max-w-lg"
         />
         <div className="flex justify-end gap-1">
