@@ -2,7 +2,7 @@
 import { DataTable } from "@/components/ui/data-table";
 
 // users
-import { FilterDropdown, userTableColumns, useUsers } from "@/features/users";
+import { FilterDropdown, userTableColumns, useUserParams, useUsers } from "@/features/users";
 
 //shared
 import { DataTablePagination, SearchInput } from "@/components/shared";
@@ -11,19 +11,9 @@ import { DataTablePagination, SearchInput } from "@/components/shared";
 import { useParams } from "@/hooks";
 
 function UsersPage() {
-  const {
-    page,
-    limit,
-    order,
-    sortBy,
-    role,
-    search,
-    setPage,
-    setLimit,
-    setSort,
-    setRole,
-    setSearch,
-  } = useParams();
+  const { page, limit, order, sortBy, search, setPage, setLimit, setSort, setSearch } = useParams();
+
+  const { role, setRole } = useUserParams();
 
   const { data: users, isLoading } = useUsers({ page, limit, order, sortBy, role, search });
 
