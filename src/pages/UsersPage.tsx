@@ -35,10 +35,6 @@ function UsersPage() {
   const [searchText, setSearchText] = useState(search ?? "");
 
   useEffect(() => {
-    setSearchText(search ?? "");
-  }, [search]);
-
-  useEffect(() => {
     if (searchText === (search ?? "")) return;
 
     const timeoutId = window.setTimeout(() => {
