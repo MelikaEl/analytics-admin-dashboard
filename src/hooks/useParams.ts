@@ -1,4 +1,3 @@
-import type { UserRole } from "@/features/users";
 import { useSearchParams } from "react-router-dom";
 
 export function useParams() {
@@ -9,8 +8,6 @@ export function useParams() {
 
   const sortBy = searchParams.get("sortBy") || undefined;
   const order = (searchParams.get("order") as "asc" | "desc") || undefined;
-
-  const role = (searchParams.get("role") as UserRole) || undefined;
 
   const search = searchParams.get("search") || undefined;
 
@@ -43,18 +40,6 @@ export function useParams() {
     });
   };
 
-  const setRole = (newRole?: string) => {
-    setSearchParams((prev) => {
-      if (newRole) {
-        prev.set("role", newRole);
-      } else {
-        prev.delete("role");
-      }
-      prev.set("page", "1");
-      return prev;
-    });
-  };
-
   const setSearch = (newSearch?: string) => {
     setSearchParams((prev) => {
       if (newSearch) {
@@ -72,12 +57,10 @@ export function useParams() {
     limit,
     sortBy,
     order,
-    role,
     search,
     setPage,
     setLimit,
     setSort,
-    setRole,
     setSearch,
   };
 }
