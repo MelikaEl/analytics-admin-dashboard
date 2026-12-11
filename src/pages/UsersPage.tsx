@@ -1,6 +1,5 @@
 // ui
 import { DataTable } from "@/components/ui/data-table";
-import { Button } from "@/components/ui/button";
 
 // users
 import { FilterDropdown, userTableColumns, useUsers } from "@/features/users";
@@ -10,9 +9,6 @@ import { DataTablePagination, SearchInput } from "@/components/shared";
 
 //hooks
 import { useParams } from "@/hooks";
-
-//icon
-import { X } from "lucide-react";
 
 function UsersPage() {
   const {
@@ -37,14 +33,7 @@ function UsersPage() {
     <>
       <div className="pb-4 flex justify-between">
         <SearchInput {...{ search, setSearch }} />
-        <div className="flex justify-end gap-1">
-          <FilterDropdown {...{ role, setRole }} />
-          {role && (
-            <Button onClick={() => setRole(undefined)} variant="destructive">
-              <X />
-            </Button>
-          )}
-        </div>
+        <FilterDropdown {...{ role, setRole }} />
       </div>
 
       <DataTable

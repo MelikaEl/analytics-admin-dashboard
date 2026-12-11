@@ -13,33 +13,40 @@ import {
 import { Button } from "@/components/ui/button";
 
 //icon
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 
 //constant
 import { ROLES } from "../constants";
 
 interface FilterDropdownProps {
   role: UserRole;
-  setRole: (role: string) => void;
+  setRole: (role: string | undefined) => void;
 }
 
 export function FilterDropdown({ role, setRole }: FilterDropdownProps) {
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">
-          Role <ChevronDown />
+    <div className="flex justify-end gap-1">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline">
+            Role <ChevronDown />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-32">
+          <DropdownMenuGroup>
+            <DropdownMenuRadioGroup value={role} onValueChange={setRole}>
+              {ROLES.map((role) => (
+                <DropdownMenuRadioItem value={role}>{role}</DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </DropdownMenuGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {role && (
+        <Button onClick={() => setRole(undefined)} variant="destructive">
+          <X />
         </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-32">
-        <DropdownMenuGroup>
-          <DropdownMenuRadioGroup value={role} onValueChange={setRole}>
-            {ROLES.map((role) => (
-              <DropdownMenuRadioItem value={role}>{role}</DropdownMenuRadioItem>
-            ))}
-          </DropdownMenuRadioGroup>
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      )}
+    </div>
   );
 }
