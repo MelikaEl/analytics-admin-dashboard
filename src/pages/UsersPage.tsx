@@ -8,10 +8,11 @@ import { FilterDropdown, userTableColumns, useUserParams, useUsers } from "@/fea
 import { DataTablePagination, SearchInput } from "@/components/shared";
 
 //hooks
-import { useParams } from "@/hooks";
+import { useTableParams } from "@/hooks";
 
 function UsersPage() {
-  const { page, limit, order, sortBy, search, setPage, setLimit, setSort, setSearch } = useParams();
+  const { page, limit, order, sortBy, search, setPage, setLimit, setSort, setSearch } =
+    useTableParams();
 
   const { role, setRole } = useUserParams();
 

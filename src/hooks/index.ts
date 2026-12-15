@@ -1,2 +1,2 @@
 export { useIsMobile } from "./use-mobile";
-export { useParams } from "./useParams";
+export { useTableParams } from "./use-table-params";
