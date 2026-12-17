@@ -1,5 +1,6 @@
 // ui
 import { DataTable } from "@/components/ui/data-table";
+import { Button } from "@/components/ui/button";
 
 // users
 import { FilterDropdown, userTableColumns, useUserParams, useUsers } from "@/features/users";
@@ -23,8 +24,11 @@ function UsersPage() {
   return (
     <>
       <div className="pb-4 flex justify-between">
-        <SearchInput {...{ search, setSearch }} />
-        <FilterDropdown {...{ role, setRole }} />
+        <div className="flex justify-start gap-5 w-1/2">
+          <SearchInput {...{ search, setSearch }} />
+          <FilterDropdown {...{ role, setRole }} />
+        </div>
+        <Button>Create User</Button>
       </div>
 
       <DataTable

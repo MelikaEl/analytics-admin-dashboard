@@ -27,7 +27,6 @@ export function SearchInput({
       placeholder="Search..."
       value={searchText}
       onChange={(e) => setSearchText(e.target.value)}
-      className="max-w-lg"
     />
   );
 }
