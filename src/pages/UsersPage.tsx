@@ -11,6 +11,9 @@ import { DataTablePagination, SearchInput } from "@/components/shared";
 //hooks
 import { useTableParams } from "@/hooks";
 
+//icon
+import { Plus } from "lucide-react";
+
 function UsersPage() {
   const { page, limit, order, sortBy, search, setPage, setLimit, setSort, setSearch } =
     useTableParams();
@@ -28,7 +31,10 @@ function UsersPage() {
           <SearchInput {...{ search, setSearch }} />
           <FilterDropdown {...{ role, setRole }} />
         </div>
-        <Button>Create User</Button>
+        <Button>
+          <Plus />
+          Create User
+        </Button>
       </div>
 
       <DataTable
