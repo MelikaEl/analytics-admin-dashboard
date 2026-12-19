@@ -31,7 +31,7 @@ function UsersPage() {
           <SearchInput {...{ search, setSearch }} />
           <FilterDropdown {...{ role, setRole }} />
         </div>
-        <Button>
+        <Button className="bg-teal">
           <Plus />
           Create User
         </Button>
