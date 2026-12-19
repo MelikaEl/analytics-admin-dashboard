@@ -1,18 +1,20 @@
 // ui
 import { DataTable } from "@/components/ui/data-table";
-import { Button } from "@/components/ui/button";
 
 // users
-import { FilterDropdown, userTableColumns, useUserParams, useUsers } from "@/features/users";
+import {
+  CreateUserDialog,
+  FilterDropdown,
+  userTableColumns,
+  useUserParams,
+  useUsers,
+} from "@/features/users";
 
 //shared
 import { DataTablePagination, SearchInput } from "@/components/shared";
 
 //hooks
 import { useTableParams } from "@/hooks";
-
-//icon
-import { Plus } from "lucide-react";
 
 function UsersPage() {
   const { page, limit, order, sortBy, search, setPage, setLimit, setSort, setSearch } =
@@ -31,10 +33,7 @@ function UsersPage() {
           <SearchInput {...{ search, setSearch }} />
           <FilterDropdown {...{ role, setRole }} />
         </div>
-        <Button className="bg-teal">
-          <Plus />
-          Create User
-        </Button>
+        <CreateUserDialog />
       </div>
 
       <DataTable
