@@ -14,6 +14,9 @@ import {
 //icon
 import { Plus } from "lucide-react";
 
+// user components
+import { CreateUserForm } from "./CreateUserForm";
+
 export function CreateUserDialog() {
   return (
     <Dialog>
@@ -30,6 +33,7 @@ export function CreateUserDialog() {
             Make changes to your profile here. Click save when you&apos;re done.
           </DialogDescription>
         </DialogHeader>
+        <CreateUserForm />
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="outline">Cancel</Button>
