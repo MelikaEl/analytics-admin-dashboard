@@ -34,9 +34,11 @@ export function CreateUserDialog() {
         <CreateUserForm />
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="destructive">Cancel</Button>
           </DialogClose>
-          <Button type="submit">Create user</Button>
+          <Button type="submit" className="bg-teal">
+            Create user
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
