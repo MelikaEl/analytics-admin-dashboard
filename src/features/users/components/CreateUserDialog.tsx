@@ -28,17 +28,15 @@ export function CreateUserDialog() {
       </DialogTrigger>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Edit profile</DialogTitle>
-          <DialogDescription>
-            Make changes to your profile here. Click save when you&apos;re done.
-          </DialogDescription>
+          <DialogTitle>Create user</DialogTitle>
+          <DialogDescription>Add a new user to your workspace.</DialogDescription>
         </DialogHeader>
         <CreateUserForm />
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="outline">Cancel</Button>
           </DialogClose>
-          <Button type="submit">Save changes</Button>
+          <Button type="submit">Create user</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
