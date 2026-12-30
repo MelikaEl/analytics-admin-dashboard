@@ -21,7 +21,7 @@ export function CreateUserDialog() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button className="bg-teal">
+        <Button>
           <Plus />
           Create User
         </Button>
@@ -36,9 +36,7 @@ export function CreateUserDialog() {
           <DialogClose asChild>
             <Button variant="destructive">Cancel</Button>
           </DialogClose>
-          <Button type="submit" className="bg-teal">
-            Create user
-          </Button>
+          <Button type="submit">Create user</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
