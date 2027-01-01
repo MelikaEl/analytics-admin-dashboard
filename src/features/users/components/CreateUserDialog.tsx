@@ -36,7 +36,7 @@ export function CreateUserDialog() {
           <DialogClose asChild>
             <Button variant="destructive">Cancel</Button>
           </DialogClose>
-          <Button type="submit">Create user</Button>
+          <Button>Create user</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
